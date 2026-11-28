@@ -1,0 +1,6 @@
+interface:
+  display_name: "交接到新会话"
+  short_description: "把任务写成只含最终方案的现状文件，冷读补缺，交给全新会话接着做"
+  default_prompt: "使用 $jiaojie 把当前任务交接给新会话。"
+policy:
+  allow_implicit_invocation: false
