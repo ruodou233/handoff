@@ -1,8 +1,8 @@
 # 交接到新会话｜Handoff
 
-Hand off an in-progress task to a fresh agent session: one status file with only the final plan, cold-read for gaps, approved by you.
+Hand off an in-progress task to a fresh agent session: one status file with only the final plan, with an optional independent read for gaps, approved by you.
 
-对话越聊越长，压缩一次忘一点；开新对话，又得从头讲一遍？handoff 把任务写成一份只含最终方案的文件，先让一个不知道来龙去脉的子代理试读、补上缺口，再交给你改定。然后开一个全新会话，只读这一份文件，接着做。
+对话越聊越长，压缩一次忘一点；开新对话，又得从头讲一遍？handoff 把任务写成一份只含最终方案的文件，复杂任务先让一个不知道来龙去脉的子代理试读、补上缺口，再交给你改定。然后开一个全新会话，只读这一份文件，接着做。
 
 ## 什么时候用
 
@@ -31,7 +31,7 @@ Hand off an in-progress task to a fresh agent session: one status file with only
 |---|---|---|
 | 写什么 | 对话经过：试过什么、错在哪、谁说过什么 | 最终方案和它的理由 |
 | 写在哪 | 对话里的一条摘要 | 任务目录里的文件，换会话、换工具都能读 |
-| 谁来检查 | 没人检查，或写摘要的模型自己再看一遍 | 不带上下文的子代理试读，再交给你改定 |
+| 谁来检查 | 没人检查，或写摘要的模型自己再看一遍 | 复杂任务由不带上下文的子代理试读，再交给你改定 |
 | 结构 | 固定模板，九段、七段 XML | 按任务定，只提醒最容易丢的几项 |
 | 磁盘上的草稿 | 不管 | 你确认后，作废的草稿移进 `_archive/` |
 | 接着做的地方 | 压缩后的旧会话 | 全新会话，只读这一份文件 |
@@ -39,7 +39,7 @@ Hand off an in-progress task to a fresh agent session: one status file with only
 流程是：
 
 1. 把任务主文件（方案文档、README 一类）更新成只含最终方案的现状版。
-2. 派一个不带上下文的子代理读这份文件，说出它打算怎么接着做、哪里读不懂、缺什么、哪些段落像修改过程。主会话按反馈补齐。
+2. 多次改口、跨项目或接手成本高时，派一个不带上下文的子代理读这份文件，说出它打算怎么接着做、哪里读不懂、缺什么、哪些段落像修改过程。主会话按反馈补齐。
 3. 交给你过目，改到你满意。
 4. 本次作废的草稿和临时脚本移进 `_archive/`，不再需要的后台任务关掉，给你一句开场白，比如"读 /path/to/plan.md，接着做。"
 5. 你开一个新会话，粘贴这句话。
